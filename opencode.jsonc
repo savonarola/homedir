@@ -58,19 +58,19 @@
         "tavily-mcp@latest"
       ],
       "enabled": true
-    },
-    "ziva-godot": {
-      "type": "local",
-      "command": [
-        "/Users/av/Library/Application Support/ziva-local/bin/zivacode",
-        "--mcp-bridge",
-        "--godot-bin",
-        "/Applications/Godot.app/Contents/MacOS/Godot",
-        "--upstream",
-        "http://localhost:7012/api/mcp"
-      ],
-      "enabled": false
     }
+    //"ziva-godot": {
+    //  "type": "local",
+    //  "command": [
+    //    "/Users/av/Library/Application Support/ziva-local/bin/zivacode",
+    //    "--mcp-bridge",
+    //    "--godot-bin",
+    //    "/Applications/Godot.app/Contents/MacOS/Godot",
+    //    "--upstream",
+    //    "http://localhost:7012/api/mcp"
+    //  ],
+    //  "enabled": false
+    //}
   },
   "permission": {
     "external_directory": {
