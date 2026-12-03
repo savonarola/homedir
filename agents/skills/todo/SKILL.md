@@ -1,5 +1,5 @@
 ---
-name: TODO
+name: todo
 description: Maintain a session TODO list in a Markdown file under .agent-todo/.
 ---
 

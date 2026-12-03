@@ -38,3 +38,10 @@ Apply these rules to code comments, documentation, PR descriptions, PR comments,
 - Do not write phrases for quotation or emphasis.
 - Use em dashes only to introduce enumerations.
 - Rewrite any sentence that sounds clever in plainer language.
+
+# Reply Formatting
+
+- Give local paths in replies either relative to the workspace or absolute.
+- Format file references in replies in bold, as in **doc/acl.txt:7**.
+- Add a line number or range when useful: `path:startLine`. Write ranges as `path:startLine:startColumn-endLine.endColumn`, as in **doc/acl.txt:7:1-10.6**.
+- Use plain paths inside the bold formatting. Do not use backticks, Markdown links, or `file://` URLs for file references.
