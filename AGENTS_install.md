@@ -42,6 +42,12 @@ Apply these rules to code comments, documentation, PR descriptions, PR comments,
 # Reply Formatting
 
 - Give local paths in replies either relative to the workspace or absolute.
-- Format file references in replies in bold, as in **doc/acl.txt:7**.
-- Add a line number or range when useful: `path:startLine`. Write ranges as `path:startLine:startColumn-endLine.endColumn`, as in **doc/acl.txt:7:1-10.6**.
-- Use plain paths inside the bold formatting. Do not use backticks, Markdown links, or `file://` URLs for file references.
+- Check the `ZED_SSH_HOST` environment variable once per session with `echo $ZED_SSH_HOST`. It holds the SSH host name that the editor uses to open files on this machine.
+- When `ZED_SSH_HOST` is set, format file references in replies as Zed links: `[path:line](zed://ssh/<ZED_SSH_HOST><absolute path>:<line>)`, as in [doc/acl.txt:7](zed://ssh/box2/home/me/project/doc/acl.txt:7).
+  - Use the workspace-relative path in the link text. Use the absolute path in the URL.
+  - Add a column to the URL as `:line:column`.
+  - For a range, write the range in the link text and use the start line in the URL, as in [doc/acl.txt:7-10](zed://ssh/box2/home/me/project/doc/acl.txt:7).
+  - Do not put Zed links inside code blocks or backticks.
+- When `ZED_SSH_HOST` is unset, format file references in replies in bold, as in **doc/acl.txt:7**.
+  - Add a line number or range when useful: `path:startLine`. Write ranges as `path:startLine:startColumn-endLine.endColumn`, as in **doc/acl.txt:7:1-10.6**.
+  - Use plain paths inside the bold formatting. Do not use backticks, Markdown links, or `file://` URLs for file references.

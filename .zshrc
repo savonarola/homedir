@@ -275,6 +275,34 @@ function klogs {
     fi
 }
 
+# Zed
+
+# ZED_SSH_HOST is the SSH host name of this machine on the editor host.
+# ZED_EDITOR_HOST is the SSH host name of the machine that runs Zed.
+function zed {
+    if [ -n "$ZED_SSH_HOST" ] && [ -n "$ZED_EDITOR_HOST" ]; then
+        local target
+        local -a urls
+        for target in "${@:-$PWD}"; do
+            urls+=("zed://ssh/${ZED_SSH_HOST}${target:A}")
+        done
+        printf '%s\0' "${urls[@]}" | ssh "$ZED_EDITOR_HOST" 'xargs -0 open'
+    else
+        command zed "$@"
+    fi
+}
+
+# OpenCode
+
+# The UI library ignores FORCE_HYPERLINK when SSH variables are set: https://github.com/anomalyco/opentui/issues/2307
+function opencode {
+    if [ -n "$ZED_SSH_HOST" ]; then
+        env -u SSH_CONNECTION -u SSH_CLIENT -u SSH_TTY FORCE_HYPERLINK=1 opencode "$@"
+    else
+        command opencode "$@"
+    fi
+}
+
 # SSH
 
 function sshfix {
