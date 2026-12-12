@@ -36,6 +36,7 @@ INSTALL = {
         (".editorconfig", ""),
         (".gitconfig", ""),
         (".tmux.conf", ""),
+        ("zellij.kdl", ".config/zellij/config.kdl"),
         (".zshrc", ""),
         (".zshrc.d/", ""),
         ("kitty.conf", ".config/kitty/kitty.conf"),

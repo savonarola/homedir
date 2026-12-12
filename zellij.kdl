@@ -1,0 +1,77 @@
+// Zellij 0.46 or newer asks before quitting a session.
+on_quit "ask_quit"
+default_shell "zsh"
+default_layout "compact"
+show_startup_tips false
+show_release_notes false
+auto_layout false
+pane_frames false
+scroll_buffer_size 100000
+scrollback_editor "nvim"
+mouse_mode true
+copy_on_select true
+support_kitty_graphics_protocol true
+
+keybinds {
+    // Let applications handle shortcuts outside the tmux bindings.
+    normal clear-defaults=true {
+        bind "Ctrl b" { SwitchToMode "Tmux"; }
+
+        bind "Ctrl Left" { MoveFocus "Left"; }
+        bind "Ctrl Right" { MoveFocus "Right"; }
+        bind "Ctrl Up" { MoveFocus "Up"; }
+        bind "Ctrl Down" { MoveFocus "Down"; }
+        bind "Alt S" { NewPane "Down"; }
+        bind "Alt |" { NewPane "Right"; }
+        bind "Alt K" { CloseFocus; }
+        bind "Alt k" {
+            Run "zsh" "-l" {
+                in_place true
+                close_replaced_pane true
+                close_on_exit true
+            }
+        }
+
+        bind "Alt t" { NewTab; }
+        bind "Alt w" { CloseTab; }
+        bind "Alt [" { GoToPreviousTab; }
+        bind "Alt ]" { GoToNextTab; }
+        bind "Alt r" { SwitchToMode "RenameTab"; }
+        bind "Alt {" { MoveTab "Left"; }
+        bind "Alt }" { MoveTab "Right"; }
+    }
+
+    tmux {
+        bind "Esc" { SwitchToMode "Scroll"; PageScrollUp; }
+        bind "k" { CloseFocus; SwitchToMode "Normal"; }
+        bind "Ctrl k" { SwitchToMode "Normal"; Quit; }
+        bind "S" { NewPane "Down"; SwitchToMode "Normal"; }
+        bind "|" { NewPane "Right"; SwitchToMode "Normal"; }
+        bind "\"" "w" {
+            SwitchToMode "Normal"
+            LaunchOrFocusPlugin "session-manager" {
+                floating true
+                move_to_focused_tab true
+            }
+        }
+        bind "1" { GoToTab 1; SwitchToMode "Normal"; }
+        bind "2" { GoToTab 2; SwitchToMode "Normal"; }
+        bind "3" { GoToTab 3; SwitchToMode "Normal"; }
+        bind "4" { GoToTab 4; SwitchToMode "Normal"; }
+        bind "5" { GoToTab 5; SwitchToMode "Normal"; }
+        bind "6" { GoToTab 6; SwitchToMode "Normal"; }
+        bind "7" { GoToTab 7; SwitchToMode "Normal"; }
+        bind "8" { GoToTab 8; SwitchToMode "Normal"; }
+        bind "9" { GoToTab 9; SwitchToMode "Normal"; }
+        bind "l" { ToggleTab; SwitchToMode "Normal"; }
+        bind "o" { FocusNextPane; SwitchToMode "Normal"; }
+        bind "d" { SwitchToMode "Normal"; Detach; }
+    }
+
+    scroll {
+        bind "q" { ScrollToBottom; SwitchToMode "Normal"; }
+        bind "g" { ScrollToTop; }
+        bind "G" { ScrollToBottom; }
+        bind "/" { SwitchToMode "EnterSearch"; SearchInput 0; }
+    }
+}

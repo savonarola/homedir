@@ -161,6 +161,23 @@ if [ -n "$TMUX" ]; then
     chpwd_functions+=(update_tmux_window_name)
 fi
 
+if [[ -n "$ZELLIJ_PANE_ID" ]] && command -v jq >/dev/null; then
+    update_zellij_tab_name() {
+        # Keep manually renamed tabs and target only this shell's tab.
+        local tab_id
+        tab_id=$(zellij action list-panes -tj | jq -r \
+            --arg pane "$ZELLIJ_PANE_ID" --arg previous "${OLDPWD:t}" '
+            .[] | select(.is_plugin == false and (.id | tostring) == $pane)
+            | select(.tab_name == $previous or (.tab_name | test("^Tab #[0-9]+$")))
+            | .tab_id')
+        if [[ -n "$tab_id" ]]; then
+            zellij action rename-tab --tab-id "$tab_id" -- "${PWD:t}"
+        fi
+    }
+    chpwd_functions+=(update_zellij_tab_name)
+    update_zellij_tab_name
+fi
+
 # Helpers
 
 function vscode-kill {
