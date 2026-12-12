@@ -52,6 +52,9 @@
     //   }
     // }
   },
+  "websearch": {
+    "provider": "tavily"
+  },
   "mcp": {
     "tavily-mcp": {
       "type": "local",
@@ -60,7 +63,7 @@
         "-y",
         "tavily-mcp@latest"
       ],
-      "enabled": true
+      "enabled": false
     }
     //"ziva-godot": {
     //  "type": "local",
