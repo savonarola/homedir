@@ -32,7 +32,24 @@ keybinds {
             }
         }
 
-        bind "Alt t" { NewTab; }
+        bind "Alt t" {
+            // Zellij appends new tabs. Move the new tab past each tab to the right.
+            Run "sh" "-c" r#"
+                tabs=$(zellij action list-tabs -j) || exec zellij action new-tab
+                tab=$(printf '%s' "$tabs" | jq -e '.[] | select(.active) | .tab_id') || exec zellij action new-tab
+                moves=$(printf '%s' "$tabs" | jq -e --argjson tab "$tab" 'length - 1 - (.[] | select(.tab_id == $tab) | .position)') || moves=0
+                cwd=$(zellij action list-panes -tj | jq -r --argjson tab "$tab" '
+                    .[] | select(.tab_id == $tab and .is_focused and .is_plugin == false)
+                    | .pane_cwd // empty')
+                id=$(zellij action new-tab --cwd "${cwd:-$PWD}") || exit 1
+                while [ "$moves" -gt 0 ]; do
+                    zellij action move-tab --tab-id "$id" left || exit 1
+                    moves=$((moves - 1))
+                done
+            "# {
+                background true
+            }
+        }
         bind "Alt w" { CloseTab; }
         bind "Alt [" { GoToPreviousTab; }
         bind "Alt ]" { GoToNextTab; }
