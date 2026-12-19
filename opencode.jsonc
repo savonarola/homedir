@@ -56,15 +56,21 @@
     "provider": "tavily"
   },
   "mcp": {
-    "tavily-mcp": {
-      "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "tavily-mcp@latest"
-      ],
-      "enabled": false
-    }
+    //"servers": {
+    //  "tldraw": {
+    //    "type": "remote",
+    //    "url": "https://mcp.tldraw.com/mcp"
+    //  }
+    //}
+    //"tavily-mcp": {
+    //  "type": "local",
+    //  "command": [
+    //    "npx",
+    //    "-y",
+    //    "tavily-mcp@latest"
+    //  ],
+    //  "enabled": false
+    //}
     //"ziva-godot": {
     //  "type": "local",
     //  "command": [
