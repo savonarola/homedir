@@ -1,6 +1,7 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "instructions": ["EMQX_AGENTS.md"],
+  "plugins": ["github:miros/opencode-md-reader#main"],
   "experimental": {
     "todo": true
   },
@@ -31,6 +32,7 @@
         "claude-opus-4-8": {},
         "claude-opus-5": {},
         "claude-opus-5-5": {},
+        "claude-opus-5-6": {},
         "claude-fable-5": {},
         "claude-fable-5-1": {}
       }
