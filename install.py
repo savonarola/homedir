@@ -52,6 +52,7 @@ INSTALL = {
         ("https://github.com/tmux-plugins/tpm", ".tmux/plugins/tpm", "master"),
     ],
     "rsync": [
+        ("cli.json", ".config/opencode/cli.json"),
         (".tools/", ""),
         (".ssh/", ""),
     ],
