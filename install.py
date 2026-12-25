@@ -44,6 +44,7 @@ INSTALL = {
         ("AGENTS_install.md", ".codex/AGENTS.md"),
         ("AGENTS_install.md", ".claude/CLAUDE.md"),
         ("agents/skills/todo/", ".agents/skills/todo/"),
+        ("agents/skills/subagent-status/", ".config/opencode/skills/subagent-status/"),
         ("opencode.jsonc", ".config/opencode/opencode.jsonc"),
         ("nvim/", ".config/nvim/"),
     ],
